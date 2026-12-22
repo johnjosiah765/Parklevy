@@ -33,6 +33,7 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid #ddd}
 {% if user['role'] == 'clerk' %}<a href="/clerk/issue">Issue levy</a><a href="/clerk/tickets">All tickets</a>{% endif %}
 {% if user['role'] == 'chairman' %}<a href="/chairman/users">Users</a>{% endif %}
 <a href="/profile">Profile</a>
+<a href="/about">About</a>
 <a href="/logout">Log out</a></span>
 {% endif %}
 </header>
@@ -374,6 +375,17 @@ def profile():
         conn.close()
         message = "Profile saved."
     return page(PROFILE_FORM, message=message)
+
+
+
+@app.route("/about")
+def about():
+    return page("<h2>About ParkLevy</h2><p>ParkLevy is a fictional training "
+                 "application built for the Tech4Youth Cybersecurity capstone "
+                 "(Project Reference 02, Web Application Security Assessment). "
+                 "It simulates a motor park levy-collection system and is not "
+                 "a real organisation. It runs locally only, for educational "
+                 "and lab purposes.</p>")
 
 
 if __name__ == "__main__":
