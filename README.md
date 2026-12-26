@@ -44,3 +44,16 @@ full report for screenshots and the exact steps.
 - app.py — fixed/current version
 - app_v4_before_methodflaw.py — vulnerable version, kept for before/after comparison
 - P02_WebApp_Assessment_Report.pdf — full capstone report
+
+## Important: resetting between versions
+
+Both app.py and app_v4_before_methodflaw.py share the same database
+file (parklevy.db). If you test the vulnerable version first and then
+switch to the fixed version (or vice versa) in the same folder, any
+role changes made during the first test will persist into the second
+test. Before switching versions, reset the database for a clean state:
+
+    rm -f parklevy.db
+
+This recreates it fresh (with chairman1 and clerk1 re-seeded) the next
+time either script is run.
